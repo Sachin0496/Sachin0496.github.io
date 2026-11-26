@@ -1,0 +1,258 @@
+@import "tailwindcss";
+@source not "../_legacy";
+@source not "../.agents";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  --color-void: #0b0b0f;
+  --color-void-2: #131318;
+  --color-void-3: #1b1b21;
+  --color-paper: #ece7dc;
+  --color-paper-2: #e1dbcd;
+  --color-ink: #111014;
+  --color-ember: #ff6b35;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-void);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--color-void);
+    color: var(--color-paper);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-ember);
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ---------- Type voices ---------- */
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.heavy {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 92%;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  line-height: 0.9;
+}
+
+.wide {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 1.02;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Hero ---------- */
+
+.hero-head {
+  font-size: clamp(2.6rem, 11vw, 7rem);
+  line-height: 1.02;
+  text-align: left;
+  will-change: filter, transform;
+}
+@media (min-width: 640px) {
+  .hero-head {
+    font-size: clamp(2.6rem, 5.6vw, 6.4rem);
+  }
+}
+.hero-head .serif {
+  font-size: 1.12em;
+  color: color-mix(in oklab, var(--color-paper) 78%, transparent);
+}
+.hero-line {
+  display: block;
+  white-space: nowrap;
+}
+.slot {
+  display: inline-block;
+  white-space: nowrap;
+  vertical-align: baseline;
+  overflow-x: clip;
+  overflow-y: visible;
+  transition: width 320ms var(--ease-out-expo);
+}
+.slot-word {
+  display: inline-block;
+  animation: token-in 320ms var(--ease-out-expo);
+}
+@keyframes token-in {
+  from {
+    opacity: 0.2;
+    transform: translateY(0.12em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Generation caret ---------- */
+
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.78em;
+  margin-left: 0.14em;
+  background: var(--color-ember);
+  vertical-align: -0.04em;
+  animation: blink 1.05s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Context words ---------- */
+
+.ctx-word {
+  display: inline-block;
+  opacity: 0.1;
+  white-space: pre;
+}
+.ctx-word.is-head::after {
+  content: "";
+  display: inline-block;
+  width: 0.36em;
+  height: 0.74em;
+  margin-left: 0.08em;
+  background: var(--color-ember);
+  vertical-align: -0.02em;
+}
+
+/* ---------- Grain ---------- */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background-image: url("/images/grain.png");
+  background-size: 256px 256px;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+/* ---------- Links ---------- */
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 500ms var(--ease-out-expo);
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret::after,
+  .slot-word {
+    animation: none;
+  }
+  .slot {
+    transition: none;
+  }
+}
+
+/* ---------- Attention arcs ---------- */
+
+.arc-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: arc-draw 700ms var(--ease-out-expo) forwards;
+}
+@keyframes arc-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.arc-label {
+  opacity: 0;
+  animation: fade-in 400ms ease forwards;
+  letter-spacing: 0.06em;
+}
+@keyframes fade-in {
+  to {
+    opacity: 0.85;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arc-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .arc-label {
+    animation: none;
+    opacity: 0.85;
+  }
+}
+
+.caret-slim::after {
+  width: 0.22em;
+  height: 0.7em;
+  margin-left: 0.08em;
+}
