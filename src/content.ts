@@ -17,7 +17,8 @@ export const SECTIONS = [
   { id: 'attention', index: '03', label: 'Attention', blurb: 'Selected work' },
   { id: 'weights', index: '04', label: 'Weights', blurb: 'How I build' },
   { id: 'receipts', index: '05', label: 'Receipts', blurb: 'Awards & research' },
-  { id: 'next', index: '06', label: 'Next token', blurb: 'Get in touch' },
+  { id: 'blogs', index: '06', label: 'Blogs', blurb: 'Writing' },
+  { id: 'next', index: '07', label: 'Next token', blurb: 'Get in touch' },
 ] as const
 
 export type SectionId = (typeof SECTIONS)[number]['id']

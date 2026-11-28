@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { SECTIONS, type SectionId, type Work } from './content'
+import type { BlogPost } from './blog'
 import { lockScroll, ScrollTrigger, startMotion } from './lib/motion'
 import { Loader } from './components/Loader'
 import { Hud } from './components/Hud'
 import { IndexMenu } from './components/IndexMenu'
 import { ProjectDrawer } from './components/ProjectDrawer'
+import { BlogReader } from './components/BlogReader'
 import { CursorLabel } from './components/CursorLabel'
 import { Prompt } from './sections/Prompt'
 import { Context } from './sections/Context'
@@ -12,6 +14,7 @@ import { Attention } from './sections/Attention'
 import { Weights } from './sections/Weights'
 import { Receipts } from './sections/Receipts'
 import { NextToken } from './sections/NextToken'
+import { Blogs } from './sections/Blogs'
 
 function useActiveSection() {
   const [active, setActive] = useState<SectionId>('prompt')
@@ -35,6 +38,7 @@ export default function App() {
   const [ready, setReady] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [work, setWork] = useState<Work | null>(null)
+  const [post, setPost] = useState<BlogPost | null>(null)
   const active = useActiveSection()
 
   useEffect(() => {
@@ -54,11 +58,12 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    lockScroll(!ready || menuOpen || work !== null)
-  }, [ready, menuOpen, work])
+    lockScroll(!ready || menuOpen || work !== null || post !== null)
+  }, [ready, menuOpen, work, post])
 
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   const closeWork = useCallback(() => setWork(null), [])
+  const closePost = useCallback(() => setPost(null), [])
 
   return (
     <>
@@ -73,10 +78,12 @@ export default function App() {
         <Attention onOpen={setWork} />
         <Weights />
         <Receipts />
+        <Blogs onOpen={setPost} />
         <NextToken />
       </main>
       <IndexMenu open={menuOpen} active={active} onClose={closeMenu} />
       <ProjectDrawer work={work} onClose={closeWork} />
+      <BlogReader post={post} onClose={closePost} />
       <CursorLabel />
       <div className="grain" aria-hidden="true" />
     </>

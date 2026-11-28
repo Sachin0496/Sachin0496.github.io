@@ -66,7 +66,7 @@ export function NextToken() {
   return (
     <section id="next" aria-labelledby="next-title" className="relative flex min-h-svh flex-col px-5 pb-16 pt-32 sm:px-10 sm:pb-20 lg:px-16">
       <div className="mono flex items-center justify-between text-paper/45">
-        <span>06 — Next token</span>
+        <span>07 — Next token</span>
         <span>{PROFILE.location}</span>
       </div>
 
