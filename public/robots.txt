@@ -1,0 +1,8 @@
+# Everyone, including search engines and AI crawlers, may read the whole site.
+User-agent: *
+Allow: /
+
+# A plain-text summary for LLMs and agents: https://sachin0496.github.io/llms.txt
+# The whole site as one Markdown file:      https://sachin0496.github.io/llms-full.txt
+
+Sitemap: https://sachin0496.github.io/sitemap.xml
