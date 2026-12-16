@@ -78,12 +78,18 @@ export function IndexMenu({ open, active, onClose }: { open: boolean; active: Se
         <a href={`mailto:${PROFILE.email}`} className="link-underline hover:text-paper">
           {PROFILE.email}
         </a>
-        <span className="flex gap-6">
+        <span className="flex flex-wrap gap-6">
           <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-paper">
             GitHub ↗
           </a>
           <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-paper">
             LinkedIn ↗
+          </a>
+          <a href={PROFILE.huggingface} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-paper">
+            Hugging Face ↗
+          </a>
+          <a href={PROFILE.kaggle} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-paper">
+            Kaggle ↗
           </a>
         </span>
       </div>

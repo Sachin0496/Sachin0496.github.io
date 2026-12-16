@@ -9,6 +9,10 @@ export const PROFILE = {
   githubHandle: 'Sachin0496',
   linkedin: 'https://linkedin.com/in/as-sachin',
   linkedinHandle: 'as-sachin',
+  huggingface: 'https://huggingface.co/Sachin0496as',
+  huggingfaceHandle: 'Sachin0496as',
+  kaggle: 'https://www.kaggle.com/sachin0496',
+  kaggleHandle: 'sachin0496',
 }
 
 export const SECTIONS = [
@@ -110,6 +114,7 @@ export const WORKS: Work[] = [
     ],
     stack: ['Rust', 'HIP', 'ROCm', 'MI300X', 'Qwen3.8-27B'],
     tags: ['inference', 'silicon', 'kernels', 'llm', 'rust'],
+    repo: 'https://github.com/vhmaadhav/redline',
     image: '/images/plate-mi300x-compute.png',
     pattern: 'image',
   },
@@ -257,7 +262,10 @@ export const ARCHIVE: ArchiveItem[] = [
   { year: '2026', name: 'Study Buddy', role: 'Local-first multimodal RAG', note: '2nd prize · Avanzare', url: 'https://github.com/nakultt/StudyBuddy-3' },
   { year: '2026', name: 'VeriTransit', role: 'Warehouse VLM on NPU', note: 'Qwen3-VL · Kotlin / Compose', url: 'https://github.com/nakultt/VeriTransit' },
   { year: '2026', name: 'DocuMind', role: 'Production RAG, 5 services', note: 'Qdrant · reranking · abstention', url: 'https://github.com/Sachin0496/production_rag' },
-  { year: '2026', name: 'Vehicle SLM bench', role: 'Constrained decoding', note: '12 small LLMs · ≤ 2 GiB · 100% schema-valid' },
+  { year: '2026', name: 'VehicleGPT & SLM bench', role: 'Constrained decoding', note: 'Raspberry Pi 5 offline voice SLM · 12 models <= 2 GiB · 100% schema-valid' },
+  { year: '2026', name: 'KSP Crime Copilot', role: 'Bilingual voice-to-SQL', note: 'English & Kannada · sqlglot guardrails · Ollama Qwen3 8B', url: 'https://github.com/Sachin0496/datathon' },
+  { year: '2026', name: 'Audio Translator', role: 'Multilingual speech dubbing', note: 'FastAPI · ASR -> NMT -> TTS pipeline', url: 'https://github.com/Sachin0496/Audio_Translator' },
+  { year: '2026', name: 'Qwen 35B-A3B Runtimes', role: 'Local MoE decode engines', note: 'MLX Metal + INT4 CUDA kernels', url: 'https://github.com/Sachin0496/colibri_for_qwen3.6_35B_A3B' },
   { year: '2026', name: 'Finetune', role: 'QLoRA agent distillation', note: 'Gemma on a 16 GB T4', url: 'https://github.com/Sachin0496/Finetune' },
   { year: '2026', name: 'PunarGati', role: 'On-device physio coach', note: 'MoveNet on Hexagon · 7 languages', url: 'https://github.com/Sachin0496/punargati' },
   { year: '2026', name: 'Captioning study', role: 'Does BLEU reduce hallucination?', note: 'COCO · live dashboard', url: 'https://sachin0496.github.io/comp-vision-captioning-dashboard/' },
@@ -311,8 +319,8 @@ export const RECEIPTS = [
   { year: '2026', title: 'Top 10 of 7,500+', event: 'Caterpillar Tech Challenge', note: 'Terra Mine · autonomous dump packing' },
   { year: '2026', title: 'National Finalist', event: 'Snapdragon Multiverse Hackathon', note: 'Gaja Alert · on-device VLM' },
   { year: '2026', title: 'Finalist', event: 'iQOO Hackathon, Chennai', note: 'Mouna · silent lip-to-speech' },
-  { year: '2026', title: 'Accepted abstract', event: 'IRIS ’27, IIT Madras', note: 'Drift-Sense · full paper for Springer LNEE in preparation' },
-  { year: '2026', title: 'AI Intern', event: 'Infosys Springboard', note: 'Predictive maintenance · XGBoost ROC-AUC 0.85' },
+  { year: '2026', title: 'Accepted abstract', event: 'IRIS ’27, IIT Madras', note: 'Drift-Sense · accepted for presentation (Springer LNEE submitted)' },
+  { year: '2025', title: 'AI Intern', event: 'Infosys Springboard', note: 'Predictive maintenance · XGBoost ROC-AUC 0.85' },
   { year: '2024–26', title: 'NPTEL Star', event: 'IIT Madras', note: 'Industry 4.0 & IIoT · Security & Privacy · Networks' },
 ]
 
@@ -320,4 +328,6 @@ export const CONTACT_TOKENS = [
   { id: 'email', label: 'Email', value: PROFILE.email, href: `mailto:${PROFILE.email}`, logit: 2.1 },
   { id: 'github', label: 'GitHub', value: `@${PROFILE.githubHandle}`, href: PROFILE.github, logit: 1.2 },
   { id: 'linkedin', label: 'LinkedIn', value: `in/${PROFILE.linkedinHandle}`, href: PROFILE.linkedin, logit: 0.8 },
+  { id: 'huggingface', label: 'HuggingFace', value: PROFILE.huggingfaceHandle, href: PROFILE.huggingface, logit: 0.45 },
+  { id: 'kaggle', label: 'Kaggle', value: PROFILE.kaggleHandle, href: PROFILE.kaggle, logit: 0.25 },
 ]

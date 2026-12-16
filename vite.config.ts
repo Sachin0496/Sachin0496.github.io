@@ -6,7 +6,11 @@ import { llmsFiles } from './src/seo/llms'
 /** Emits /llms.txt, /llms-full.txt and per-project / per-post Markdown (see src/seo/llms.ts). */
 function llmsTxt(): Plugin {
   const type = (path: string) =>
-    path.endsWith('.md') ? 'text/markdown; charset=utf-8' : 'text/plain; charset=utf-8'
+    path.endsWith('.xml')
+      ? 'application/xml; charset=utf-8'
+      : path.endsWith('.md')
+        ? 'text/markdown; charset=utf-8'
+        : 'text/plain; charset=utf-8'
   return {
     name: 'llms-txt',
     configureServer(server) {

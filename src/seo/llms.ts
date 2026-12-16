@@ -44,6 +44,9 @@ function contactLines() {
     `- Email: ${PROFILE.email}`,
     `- GitHub: ${PROFILE.github}`,
     `- LinkedIn: ${PROFILE.linkedin}`,
+    `- Hugging Face: ${PROFILE.huggingface}`,
+    `- Kaggle: ${PROFILE.kaggle}`,
+    `- Education: B.E. Computer Science and Engineering, KPR Institute of Engineering and Technology, Coimbatore (2024–2028)`,
     `- Location: ${PROFILE.location} (time zone ${PROFILE.timeZone})`,
   ].join('\n')
 }
@@ -235,11 +238,32 @@ export function llmsFullTxt(): string {
     .concat('\n')
 }
 
+export function sitemapXml(): string {
+  const lastmod = '2026-12-16'
+  const urls: { loc: string; priority: string }[] = [
+    { loc: `${SITE_URL}/`, priority: '1.0' },
+    { loc: `${SITE_URL}/llms.txt`, priority: '0.9' },
+    { loc: `${SITE_URL}/llms-full.txt`, priority: '0.9' },
+    ...WORKS.map((w) => ({ loc: `${SITE_URL}${projectPath(w)}`, priority: '0.8' })),
+    ...BLOG_POSTS.map((p) => ({ loc: `${SITE_URL}${postPath(p)}`, priority: '0.8' })),
+  ]
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urls.map(
+      (u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${u.priority}</priority>\n  </url>`,
+    ),
+    '</urlset>',
+    '',
+  ].join('\n')
+}
+
 /** Every generated file, keyed by its path under the site root. */
 export function llmsFiles(): Record<string, string> {
   const files: Record<string, string> = {
     'llms.txt': llmsTxt(),
     'llms-full.txt': llmsFullTxt(),
+    'sitemap.xml': sitemapXml(),
   }
   for (const w of WORKS) files[projectPath(w).slice(1)] = `${projectMarkdown(w)}\n\nMore: ${SITE_URL}/llms.txt\n`
   for (const p of BLOG_POSTS) files[postPath(p).slice(1)] = `${postMarkdown(p)}\n\nMore: ${SITE_URL}/llms.txt\n`
